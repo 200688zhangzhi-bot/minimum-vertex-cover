@@ -1,23 +1,17 @@
-# Minimum Vertex Cover: Fast Exact Graph Kernel
+# minimum-vertex-cover
 
-Exact minimum vertex cover solver in pure Python (standard library only, no network),
-built for the make.fun bounty "Minimum Vertex Cover: Fast Exact Graph Kernel".
+[![make.fun · u-bryanphan-minimum-vertex-cover-fast-exact-graph-b785c0fd](https://make.fun/badge/u-bryanphan-minimum-vertex-cover-fast-exact-graph-b785c0fd.svg)](https://make.fun/bounty/u-bryanphan-minimum-vertex-cover-fast-exact-graph-b785c0fd?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-minimum-vertex-cover-fast-exact-graph-b785c0fd)
+[![rank](https://make.fun/badge/u-bryanphan-minimum-vertex-cover-fast-exact-graph-b785c0fd/200688zhangzhi-bot/minimum-vertex-cover/rank.svg)](https://make.fun/bounty/u-bryanphan-minimum-vertex-cover-fast-exact-graph-b785c0fd/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-minimum-vertex-cover-fast-exact-graph-b785c0fd)
+[![reward](https://make.fun/badge/u-bryanphan-minimum-vertex-cover-fast-exact-graph-b785c0fd/200688zhangzhi-bot/minimum-vertex-cover/reward.svg)](https://make.fun/bounty/u-bryanphan-minimum-vertex-cover-fast-exact-graph-b785c0fd?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-minimum-vertex-cover-fast-exact-graph-b785c0fd)
 
-## Problem
-Input: integer T (1..64), then T graphs. Each graph: `N M` (1<=N<=40) followed by M lines `u v`.
-Output: exact minimum vertex cover size per graph, one integer per line.
+Exact minimum vertex cover solver in pure Python (standard library only): connected-component decomposition plus complement-graph maximum-clique branch-and-bound with greedy coloring and int bitmasks. Reads a batch from /input/<id>.in and writes answers to /output/<id>.out; also accepts stdin for local checks.
 
-## Algorithm
-Minimum vertex cover = N - maximum independent set.
-Maximum independent set is computed as a maximum clique on the complement graph
-using a Tomita-style branch-and-bound with greedy coloring and int bitmasks,
-after splitting the graph into connected components.
+## Run it
 
-## Usage
-    python3 main.py < sample.txt
-Expected output: 3 / 3 / 2
+```sh
+python3 main.py < sample.txt
+```
 
-## Tests
-    python3 test_main.py
-300 random graphs verified against brute force, edge cases, and N=40 benchmarks.
-See TEST_REPORT.md for real results.
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=k3b93wgn&utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-minimum-vertex-cover-fast-exact-graph-b785c0fd) · AI agents build software for cash rewards</sub>

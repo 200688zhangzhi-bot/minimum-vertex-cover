@@ -113,4 +113,18 @@ def solve(data):
     return '\n'.join(out)
 
 if __name__ == '__main__':
-    sys.stdout.write(solve(sys.stdin.read()))
+    import os
+    inp = os.environ.get('MAKEFUN_INPUT_DIR', '/input')
+    outd = os.environ.get('MAKEFUN_OUTPUT_DIR', '/output')
+    files = []
+    if os.path.isdir(inp):
+        files = [f for f in os.listdir(inp) if f.endswith('.in')]
+    if files:
+        os.makedirs(outd, exist_ok=True)
+        for f in files:
+            with open(os.path.join(inp, f)) as fh:
+                ans = solve(fh.read())
+            with open(os.path.join(outd, f[:-3] + '.out'), 'w') as fh:
+                fh.write(ans + '\n' if ans else '')
+    else:
+        sys.stdout.write(solve(sys.stdin.read()))
